@@ -15,18 +15,19 @@ class RankingActivity : AppCompatActivity() {
         setContentView(R.layout.activity_ranking)
 
         val b = findViewById<Button>(R.id.buttonNewGame)
-        val textoRanking = findViewById<TextView>(R.id.textViewRanking)
+        val campoRanking = findViewById<TextView>(R.id.textViewRanking)
 
-        val puntuacionPlayer = intent.getIntExtra("puntuacion",0)
-        val usernamePlayer = intent.getStringExtra("username")
+//        val puntuacionPlayer = intent.getIntExtra("puntuacion",0)
+//        val usernamePlayer = intent.getStringExtra("username")
+        // Usamos la lista de ranking, por lo tanto no es necesario usar esto
 
-
-
-
-        textoRanking.setText(usernamePlayer + "----" + puntuacionPlayer)
+        for (player in MainActivity.ranking) {
+            campoRanking.append(player.username + " ---- " + player.puntuacion + "\n")
+        }
 
         b.setOnClickListener { //Al pulsar el boton, empezamos una nueva partida
             val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
         }
 
 

@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
 
         val campoUsuario = EditText(this)
 
-        num_intentos.setText("Numero de intentos: " + intentos.toString() + "Num" + num_random)
+        num_intentos.setText("Numero de intentos: " + intentos.toString())
         texto_scroll.setText("");
 
 
@@ -55,9 +55,9 @@ class MainActivity : AppCompatActivity() {
                 val toast = Toast.makeText(this, text_toast_correcto, duration)
                 toast.show()
                 // AL acertar, se hara una nueva partida, por lo tanto se creara un nuevo numero y se reiniciaran los intentos:
+                puntuacion = 100 - (intentos -1) * 5
                 num_random = (1..100).random()
                 intentos = 0
-                puntuacion = 100 - (intentos -1) * 5
                 // Parte del alertDialog
                 val builder: AlertDialog.Builder = AlertDialog.Builder(this)
                 builder
@@ -68,22 +68,20 @@ class MainActivity : AppCompatActivity() {
                         // Parte de la nueva actividad
                         val intent = Intent(this, RankingActivity::class.java)
 
-                        intent.putExtra("puntuacion", puntuacion)
-                        intent.putExtra("username", campoUsuario.text.toString())
+//                        intent.putExtra("puntuacion", puntuacion) Al usar la lista de companion extra esta parte no es necesaria
+//                        intent.putExtra("username", campoUsuario.text.toString())
+                        val jugador = Jugador(campoUsuario.text.toString(), puntuacion)
+                        ranking.add(jugador)
 
                         startActivity(intent) //Iniciamos la nueva activity Ranking
                     }
                     .setNegativeButton("Cancelar") { dialog, which ->
                         val intent = Intent(this, MainActivity::class.java)
+                        startActivity(intent) // Al darle a cancelar, simplemente iniciamos de nuevo la actividad main
                     }
 
                 val dialog: AlertDialog = builder.create()
                 dialog.show()
-
-
-
-
-
 
             } else if (num_introducido > num_random) {
                 texto_scroll.append("N Try: " + intentos + ". (" + num_introducido + ") Incorrecto, introduce un numero mas pequeno\n")
@@ -102,12 +100,14 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
-    companion object {
+    companion object { //Accesible desde cualquier clase
         val ranking = mutableListOf<Jugador>() // Lista vacia de la clase jugador
     }
 }
 
-data class Jugador(
+data class Jugador( // Clase en la que guardaremos la info del ranking
     val username: String,
     val puntuacion: Int
+
+
 )
