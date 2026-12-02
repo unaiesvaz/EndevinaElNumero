@@ -4,7 +4,6 @@ package com.example.endevinaelnumero
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TableLayout
 import android.widget.TableRow
@@ -22,45 +21,49 @@ class RankingActivity : AppCompatActivity() {
         val b = findViewById<Button>(R.id.buttonNewGame)
         val tabla = findViewById<TableLayout>(R.id.tableLayoutRanking)
 
-        // Ordenamos los jugadores de mayor a menor puntuación
+        // Ordenamos los jugadores de mayor a menor puntuacion
         val jugadoresOrdenados = MainActivity.ranking.sortedByDescending {
             it.puntuacion
         }
 
-        // Añadimos cada jugador a una nueva fila
-        jugadoresOrdenados.forEachIndexed { index, player ->
+        // Recorremos la lista
+        var posicion = 1
 
+        for (player in jugadoresOrdenados) {
+
+            // Creamos una fila
             val fila = TableRow(this)
 
-            fila.addView(crearCelda((index + 1).toString()))
-            fila.addView(crearCelda(player.username))
-            fila.addView(crearCelda(player.puntuacion.toString()))
+            // Creamos el TextView de la posicion
+            val numero = TextView(this)
+            numero.text = posicion.toString()
+            numero.gravity = Gravity.CENTER
 
+            // Creamos el TextView del nombre
+            val nombre = TextView(this)
+            nombre.text = player.username
+            nombre.gravity = Gravity.CENTER
+
+            // Creamos el TextView de la puntuacion
+            val puntos = TextView(this)
+            puntos.text = player.puntuacion.toString()
+            puntos.gravity = Gravity.CENTER
+
+            // Añadimos los TextView a la fila
+            fila.addView(numero)
+            fila.addView(nombre)
+            fila.addView(puntos)
+
+            // Añadimos la fila a la tabla
             tabla.addView(fila)
+
+            posicion++
         }
 
+        // Boton para empezar una nueva partida
         b.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
-    }
-
-    // Método para crear las celdas de la tabla
-    private fun crearCelda(texto: String): TextView {
-
-        val celda = TextView(this)
-
-        celda.text = texto
-        celda.textSize = 16f
-        celda.gravity = Gravity.CENTER
-        celda.setPadding(16, 12, 16, 12)
-
-        celda.layoutParams = TableRow.LayoutParams(
-            0,
-            ViewGroup.LayoutParams.WRAP_CONTENT,
-            1f
-        )
-
-        return celda
     }
 }
